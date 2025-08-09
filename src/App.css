@@ -1,0 +1,455 @@
+.App {
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Peaceful plains biome: blue sky, green grass, gentle gradient */
+    background: linear-gradient(to bottom, #87ceeb 0%, #b7e9a1 70%, #7ec850 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Grass at the very bottom */
+.App::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 60px;
+    background: 
+        repeating-linear-gradient(
+            -45deg,
+            #43a047,
+            #43a047 8px,
+            #388e3c 8px,
+            #388e3c 16px
+        ),
+        linear-gradient(to top, #43a047 80%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Pokemon in the background (far away, simple shapes) */
+.pokemon-bg {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+/* Pikachu far away */
+.pokemon-pikachu {
+    left: 12vw;
+    bottom: 80px;
+    width: 48px;
+    height: 48px;
+}
+
+.pokemon-pikachu .body {
+    position: absolute;
+    left: 16px;
+    top: 18px;
+    width: 16px;
+    height: 18px;
+    background: #ffeb3b;
+    border-radius: 50% 50% 60% 60% / 60% 60% 80% 80%;
+    border: 2px solid #fbc02d;
+}
+.pokemon-pikachu .ear-left,
+.pokemon-pikachu .ear-right {
+    position: absolute;
+    width: 6px;
+    height: 18px;
+    background: #ffeb3b;
+    border: 2px solid #fbc02d;
+    border-radius: 60% 60% 30% 30% / 80% 80% 20% 20%;
+    top: 2px;
+}
+.pokemon-pikachu .ear-left {
+    left: 10px;
+    transform: rotate(-18deg);
+}
+.pokemon-pikachu .ear-right {
+    left: 28px;
+    transform: rotate(18deg);
+}
+.pokemon-pikachu .ear-left::after,
+.pokemon-pikachu .ear-right::after {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 7px;
+    background: #222;
+    border-radius: 0 0 6px 6px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+.pokemon-pikachu .eye {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #222;
+    border-radius: 50%;
+    top: 25px;
+}
+.pokemon-pikachu .eye.left {
+    left: 20px;
+}
+.pokemon-pikachu .eye.right {
+    left: 28px;
+}
+.pokemon-pikachu .cheek {
+    position: absolute;
+    width: 5px;
+    height: 2px;
+    background: #ff5252;
+    border-radius: 50%;
+    top: 32px;
+}
+.pokemon-pikachu .cheek.left {
+    left: 17px;
+}
+.pokemon-pikachu .cheek.right {
+    left: 30px;
+}
+
+/* Bulbasaur far away */
+.pokemon-bulbasaur {
+    left: 70vw;
+    bottom: 90px;
+    width: 44px;
+    height: 44px;
+}
+.pokemon-bulbasaur .body {
+    position: absolute;
+    left: 10px;
+    top: 18px;
+    width: 24px;
+    height: 16px;
+    background: #7ec850;
+    border-radius: 50% 50% 60% 60% / 60% 60% 80% 80%;
+    border: 2px solid #558b2f;
+}
+.pokemon-bulbasaur .bulb {
+    position: absolute;
+    left: 16px;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    background: #388e3c;
+    border-radius: 50%;
+    border: 2px solid #2e7d32;
+}
+.pokemon-bulbasaur .eye {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #b71c1c;
+    border-radius: 50%;
+    top: 25px;
+}
+.pokemon-bulbasaur .eye.left {
+    left: 16px;
+}
+.pokemon-bulbasaur .eye.right {
+    left: 28px;
+}
+
+/* Jigglypuff far away */
+.pokemon-jigglypuff {
+    left: 40vw;
+    bottom: 100px;
+    width: 40px;
+    height: 40px;
+}
+.pokemon-jigglypuff .body {
+    position: absolute;
+    left: 10px;
+    top: 14px;
+    width: 20px;
+    height: 18px;
+    background: #f8bbd0;
+    border-radius: 50% 50% 60% 60% / 60% 60% 80% 80%;
+    border: 2px solid #ec407a;
+}
+.pokemon-jigglypuff .ear-left,
+.pokemon-jigglypuff .ear-right {
+    position: absolute;
+    width: 6px;
+    height: 10px;
+    background: #f8bbd0;
+    border: 2px solid #ec407a;
+    border-radius: 60% 60% 30% 30% / 80% 80% 20% 20%;
+    top: 4px;
+}
+.pokemon-jigglypuff .ear-left {
+    left: 10px;
+    transform: rotate(-18deg);
+}
+.pokemon-jigglypuff .ear-right {
+    left: 24px;
+    transform: rotate(18deg);
+}
+.pokemon-jigglypuff .eye {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #1976d2;
+    border-radius: 50%;
+    top: 24px;
+}
+.pokemon-jigglypuff .eye.left {
+    left: 15px;
+}
+.pokemon-jigglypuff .eye.right {
+    left: 23px;
+}
+
+/* Charmander far away */
+.pokemon-charmander {
+    left: 20vw;
+    bottom: 120px;
+    width: 38px;
+    height: 38px;
+}
+.pokemon-charmander .body {
+    position: absolute;
+    left: 12px;
+    top: 16px;
+    width: 14px;
+    height: 18px;
+    background: #ff9800;
+    border-radius: 50% 50% 60% 60% / 60% 60% 80% 80%;
+    border: 2px solid #e65100;
+}
+.pokemon-charmander .tail {
+    position: absolute;
+    left: 25px;
+    top: 28px;
+    width: 10px;
+    height: 10px;
+    background: radial-gradient(circle at 70% 30%, #fff176 60%, #ff9800 100%);
+    border-radius: 50%;
+}
+.pokemon-charmander .eye {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #222;
+    border-radius: 50%;
+    top: 23px;
+}
+.pokemon-charmander .eye.left {
+    left: 16px;
+}
+.pokemon-charmander .eye.right {
+    left: 22px;
+}
+
+/* Squirtle far away */
+.pokemon-squirtle {
+    left: 60vw;
+    bottom: 110px;
+    width: 38px;
+    height: 38px;
+}
+.pokemon-squirtle .body {
+    position: absolute;
+    left: 12px;
+    top: 16px;
+    width: 14px;
+    height: 16px;
+    background: #4fc3f7;
+    border-radius: 50% 50% 60% 60% / 60% 60% 80% 80%;
+    border: 2px solid #0288d1;
+}
+.pokemon-squirtle .shell {
+    position: absolute;
+    left: 14px;
+    top: 24px;
+    width: 10px;
+    height: 8px;
+    background: #ffb74d;
+    border-radius: 50%;
+    border: 2px solid #f57c00;
+}
+.pokemon-squirtle .eye {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #222;
+    border-radius: 50%;
+    top: 22px;
+}
+.pokemon-squirtle .eye.left {
+    left: 16px;
+}
+.pokemon-squirtle .eye.right {
+    left: 22px;
+}
+
+/* Eevee far away */
+.pokemon-eevee {
+    left: 80vw;
+    bottom: 100px;
+    width: 40px;
+    height: 40px;
+}
+.pokemon-eevee .body {
+    position: absolute;
+    left: 12px;
+    top: 18px;
+    width: 16px;
+    height: 14px;
+    background: #a1887f;
+    border-radius: 50% 50% 60% 60% / 60% 60% 80% 80%;
+    border: 2px solid #6d4c41;
+}
+.pokemon-eevee .ear-left,
+.pokemon-eevee .ear-right {
+    position: absolute;
+    width: 6px;
+    height: 14px;
+    background: #a1887f;
+    border: 2px solid #6d4c41;
+    border-radius: 60% 60% 30% 30% / 80% 80% 20% 20%;
+    top: 4px;
+}
+.pokemon-eevee .ear-left {
+    left: 10px;
+    transform: rotate(-18deg);
+}
+.pokemon-eevee .ear-right {
+    left: 22px;
+    transform: rotate(18deg);
+}
+.pokemon-eevee .eye {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #222;
+    border-radius: 50%;
+    top: 24px;
+}
+.pokemon-eevee .eye.left {
+    left: 16px;
+}
+.pokemon-eevee .eye.right {
+    left: 22px;
+}
+.pokemon-eevee .tail {
+    position: absolute;
+    left: 28px;
+    top: 28px;
+    width: 10px;
+    height: 10px;
+    background: linear-gradient(135deg, #fffde7 60%, #a1887f 100%);
+    border-radius: 50% 80% 80% 50% / 60% 100% 100% 60%;
+    transform: rotate(20deg);
+    border: 2px solid #6d4c41;
+}
+
+/* --- More Pokemon in the background (simple, far silhouettes) --- */
+.pokemon-bg.pokemon-1 { left: 5vw;  bottom: 120px; width: 32px; height: 32px; }
+.pokemon-bg.pokemon-2 { left: 10vw; bottom: 140px; width: 28px; height: 28px; }
+.pokemon-bg.pokemon-3 { left: 15vw; bottom: 100px; width: 30px; height: 30px; }
+.pokemon-bg.pokemon-4 { left: 18vw; bottom: 160px; width: 26px; height: 26px; }
+.pokemon-bg.pokemon-5 { left: 22vw; bottom: 130px; width: 34px; height: 34px; }
+.pokemon-bg.pokemon-6 { left: 25vw; bottom: 110px; width: 24px; height: 24px; }
+.pokemon-bg.pokemon-7 { left: 28vw; bottom: 150px; width: 32px; height: 32px; }
+.pokemon-bg.pokemon-8 { left: 32vw; bottom: 120px; width: 28px; height: 28px; }
+.pokemon-bg.pokemon-9 { left: 36vw; bottom: 140px; width: 30px; height: 30px; }
+.pokemon-bg.pokemon-10 { left: 39vw; bottom: 110px; width: 26px; height: 26px; }
+.pokemon-bg.pokemon-11 { left: 43vw; bottom: 160px; width: 32px; height: 32px; }
+.pokemon-bg.pokemon-12 { left: 46vw; bottom: 130px; width: 28px; height: 28px; }
+.pokemon-bg.pokemon-13 { left: 50vw; bottom: 120px; width: 34px; height: 34px; }
+.pokemon-bg.pokemon-14 { left: 53vw; bottom: 150px; width: 24px; height: 24px; }
+.pokemon-bg.pokemon-15 { left: 56vw; bottom: 100px; width: 30px; height: 30px; }
+.pokemon-bg.pokemon-16 { left: 59vw; bottom: 140px; width: 26px; height: 26px; }
+.pokemon-bg.pokemon-17 { left: 62vw; bottom: 120px; width: 32px; height: 32px; }
+.pokemon-bg.pokemon-18 { left: 65vw; bottom: 160px; width: 28px; height: 28px; }
+.pokemon-bg.pokemon-19 { left: 68vw; bottom: 130px; width: 34px; height: 34px; }
+.pokemon-bg.pokemon-20 { left: 71vw; bottom: 110px; width: 24px; height: 24px; }
+.pokemon-bg.pokemon-21 { left: 74vw; bottom: 150px; width: 32px; height: 32px; }
+.pokemon-bg.pokemon-22 { left: 77vw; bottom: 120px; width: 28px; height: 28px; }
+.pokemon-bg.pokemon-23 { left: 80vw; bottom: 140px; width: 30px; height: 30px; }
+.pokemon-bg.pokemon-24 { left: 83vw; bottom: 110px; width: 26px; height: 26px; }
+.pokemon-bg.pokemon-25 { left: 86vw; bottom: 160px; width: 32px; height: 32px; }
+.pokemon-bg.pokemon-26 { left: 89vw; bottom: 130px; width: 28px; height: 28px; }
+.pokemon-bg.pokemon-27 { left: 92vw; bottom: 120px; width: 34px; height: 34px; }
+.pokemon-bg.pokemon-28 { left: 95vw; bottom: 150px; width: 24px; height: 24px; }
+.pokemon-bg.pokemon-29 { left: 98vw; bottom: 100px; width: 30px; height: 30px; }
+.pokemon-bg.pokemon-30 { left: 99vw; bottom: 140px; width: 26px; height: 26px; }
+.pokemon-bg.pokemon-31 { left: 7vw;  bottom: 180px; width: 22px; height: 22px; }
+.pokemon-bg.pokemon-32 { left: 13vw; bottom: 200px; width: 18px; height: 18px; }
+.pokemon-bg.pokemon-33 { left: 17vw; bottom: 170px; width: 20px; height: 20px; }
+.pokemon-bg.pokemon-34 { left: 21vw; bottom: 210px; width: 16px; height: 16px; }
+.pokemon-bg.pokemon-35 { left: 26vw; bottom: 190px; width: 24px; height: 24px; }
+.pokemon-bg.pokemon-36 { left: 29vw; bottom: 170px; width: 14px; height: 14px; }
+.pokemon-bg.pokemon-37 { left: 33vw; bottom: 200px; width: 22px; height: 22px; }
+.pokemon-bg.pokemon-38 { left: 37vw; bottom: 180px; width: 18px; height: 18px; }
+.pokemon-bg.pokemon-39 { left: 41vw; bottom: 210px; width: 20px; height: 20px; }
+.pokemon-bg.pokemon-40 { left: 45vw; bottom: 170px; width: 16px; height: 16px; }
+.pokemon-bg.pokemon-41 { left: 49vw; bottom: 200px; width: 22px; height: 22px; }
+.pokemon-bg.pokemon-42 { left: 53vw; bottom: 180px; width: 18px; height: 18px; }
+.pokemon-bg.pokemon-43 { left: 57vw; bottom: 210px; width: 20px; height: 20px; }
+.pokemon-bg.pokemon-44 { left: 61vw; bottom: 170px; width: 16px; height: 16px; }
+.pokemon-bg.pokemon-45 { left: 65vw; bottom: 200px; width: 22px; height: 22px; }
+.pokemon-bg.pokemon-46 { left: 69vw; bottom: 180px; width: 18px; height: 18px; }
+.pokemon-bg.pokemon-47 { left: 73vw; bottom: 210px; width: 20px; height: 20px; }
+.pokemon-bg.pokemon-48 { left: 77vw; bottom: 170px; width: 16px; height: 16px; }
+.pokemon-bg.pokemon-49 { left: 81vw; bottom: 200px; width: 22px; height: 22px; }
+.pokemon-bg.pokemon-50 { left: 85vw; bottom: 180px; width: 18px; height: 18px; }
+
+/* All generic pokemon silhouettes */
+.pokemon-bg[class*="pokemon-"] .body {
+    position: absolute;
+    left: 8px;
+    top: 10px;
+    width: 16px;
+    height: 16px;
+    background: #444;
+    border-radius: 50% 50% 60% 60% / 60% 60% 80% 80%;
+    opacity: 0.5;
+}
+.pokemon-bg[class*="pokemon-"] .ear-left,
+.pokemon-bg[class*="pokemon-"] .ear-right {
+    position: absolute;
+    width: 5px;
+    height: 10px;
+    background: #444;
+    border-radius: 60% 60% 30% 30% / 80% 80% 20% 20%;
+    top: 0px;
+    opacity: 0.5;
+}
+.pokemon-bg[class*="pokemon-"] .ear-left {
+    left: 6px;
+    transform: rotate(-18deg);
+}
+.pokemon-bg[class*="pokemon-"] .ear-right {
+    left: 17px;
+    transform: rotate(18deg);
+}
+.pokemon-bg[class*="pokemon-"] .tail {
+    position: absolute;
+    left: 18px;
+    top: 18px;
+    width: 8px;
+    height: 8px;
+    background: #444;
+    border-radius: 50%;
+    opacity: 0.5;
+}
+.pokemon-bg[class*="pokemon-"] .eye {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #222;
+    border-radius: 50%;
+    top: 16px;
+    left: 12px;
+    opacity: 0.7;
+}

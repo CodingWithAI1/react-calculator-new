@@ -1,0 +1,237 @@
+.calculator {
+    width: 320px;
+    margin: 50px auto;
+    background: #ffeb3b;
+    padding: 40px 20px 30px 20px;
+    border-radius: 40% 40% 50% 50% / 45% 45% 55% 55%;
+    box-shadow: 0 0 30px 5px #fbc02d, 0 0 0 8px #fbc02d inset;
+    border: 4px solid #fbc02d;
+    position: relative;
+    /* Pikachu ears */
+    overflow: visible;
+}
+
+/* Pikachu ears */
+.calculator::before,
+.calculator::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 100px;
+    background: #ffeb3b;
+    border: 4px solid #fbc02d;
+    border-radius: 60% 60% 30% 30% / 80% 80% 20% 20%;
+    top: -80px;
+    z-index: 2;
+}
+.calculator::before {
+    left: -30px;
+    transform: rotate(-18deg);
+    box-shadow: 0 -40px 0 0 #222 inset;
+}
+.calculator::after {
+    right: -30px;
+    transform: rotate(18deg);
+    box-shadow: 0 -40px 0 0 #222 inset;
+}
+
+/* Pikachu cheeks */
+.calculator .cheek {
+    position: absolute;
+    width: 36px;
+    height: 18px;
+    background: #ff5252;
+    border-radius: 50%;
+    bottom: 30px;
+    z-index: 3;
+}
+.calculator .cheek.left {
+    left: 10px;
+}
+.calculator .cheek.right {
+    right: 10px;
+}
+
+/* Pikachu eyes */
+.calculator .eye {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: #222;
+    border-radius: 50%;
+    top: 35px;
+    z-index: 3;
+    border: 2px solid #111;
+}
+.calculator .eye.left {
+    left: 60px;
+}
+.calculator .eye.right {
+    right: 60px;
+}
+.calculator .eye::after {
+    content: '';
+    display: block;
+    width: 7px;
+    height: 7px;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 4px;
+    left: 10px;
+}
+
+/* Pikachu nose */
+.calculator .nose {
+    position: absolute;
+    top: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    background: #222;
+    border-radius: 50%;
+    z-index: 3;
+}
+
+/* Pikachu mouth */
+.calculator .mouth {
+    position: absolute;
+    width: 40px;
+    height: 20px;
+    border-bottom: 3px solid #d84315;
+    border-radius: 0 0 40px 40px;
+    left: 50%;
+    top: 68px;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+/* Calculator content styling */
+.display {
+    background: white;
+    padding: 10px;
+    margin-bottom: 10px;
+    text-align: right;
+    font-size: 24px;
+    border-radius: 5px;
+    color: #000;
+    border: 1px solid #e0e0e0;
+}
+
+.equation {
+    padding: 5px;
+    text-align: right;
+    color: #666;
+    min-height: 20px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    padding: 0;
+    font-size: 16px;
+    border: none;
+    background: #e0e0e0;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #000;
+    transition: background 0.2s;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+button:hover {
+    background: #d0d0d0;
+}
+
+button span {
+    display: inline;
+    width: auto;
+    height: auto;
+    border: none;
+    margin: 0;
+    color: inherit;
+    background: none;
+}
+
+/* Move buttons (left/right) should also be circles and smaller */
+.move-buttons {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.move-buttons button {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    background: #e0e0e0;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #000;
+    transition: background 0.2s;
+    margin: 0 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.move-buttons button:hover {
+    background: #d0d0d0;
+}
+
+.sci-toggle {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+.sci-toggle button {
+    width: 80px;
+    height: 28px;
+    border-radius: 14px;
+    background: #bdbdbd;
+    color: #222;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 4px;
+    transition: background 0.2s;
+}
+.sci-toggle button:hover {
+    background: #9e9e9e;
+}
+
+.sci-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.sci-buttons button {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    color: #000;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.sci-buttons button:hover {
+    background: #d0d0d0;
+}
